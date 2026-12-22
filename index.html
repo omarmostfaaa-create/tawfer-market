@@ -319,7 +319,7 @@
         function restartGame(){ clearTimeout(gameLoop); startSnakeGame(); }
         function exitGame(){ gameRunning=false; clearTimeout(gameLoop); document.removeEventListener('keydown', keyHandler); gameCanvas.removeEventListener('click',canvasClickHandler); showUserShop(); }
 
-        window.onload = ()=>{ displayProducts(); if(localStorage.getItem('tawferCurrentUser')) currentUser=JSON.parse(localStorage.getItem('tawferCurrentUser')); updateCartCount(); };
+        window.onload = ()=>{ displayProducts(); if(localStorage.getItem('tawferCurrentUser')) currentUser=JSON.parse(localStorage.getItem('tawferCurrentUser')); updateCartCount(); if(new URLSearchParams(location.search).has('shop')){ if(currentUser) showUserShop(); else showUserRegistration(); } };
     </script>
 </body>
 </html>
